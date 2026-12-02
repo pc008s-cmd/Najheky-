@@ -1,0 +1,420 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #161822;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.8s ease;
+    overflow: hidden;
+}
+
+body.iluminado {
+    background-color: #24221d;
+}
+
+/* Botón Reiniciar en esquina superior derecha */
+.btn-reiniciar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: auto;
+    padding: 8px 16px;
+    margin: 0;
+    background-color: rgba(54, 57, 76, 0.85);
+    color: #e0fbfc;
+    border: 1px solid #4a4e69;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 900;
+    transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+.btn-reiniciar:hover {
+    background-color: #4a4e69;
+    border-color: #ffe066;
+    color: #ffe066;
+    transform: scale(1.05);
+}
+
+/* Temblor de pantalla al explotar */
+body.temblor {
+    animation: sacudida 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes sacudida {
+    10%, 90% { transform: translate3d(-12px, 8px, 0) rotate(-1deg); }
+    20%, 80% { transform: translate3d(16px, -10px, 0) rotate(1.5deg); }
+    30%, 50%, 70% { transform: translate3d(-20px, -8px, 0) rotate(-2deg); }
+    40%, 60% { transform: translate3d(20px, 12px, 0) rotate(2deg); }
+}
+
+/* --- EXPLOSIÓN GIGANTE --- */
+.explosion-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+}
+
+.explosion-overlay.activa {
+    opacity: 1;
+}
+
+.onda-expansiva {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #fff700 25%, #ff6a00 55%, #d90429 80%, transparent 100%);
+    transform: scale(0);
+}
+
+.explosion-overlay.activa .onda-expansiva {
+    animation: expandirFuego 1.4s ease-out forwards;
+}
+
+@keyframes expandirFuego {
+    0% {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    40% {
+        transform: scale(18);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(32);
+        opacity: 0;
+    }
+}
+
+.texto-kabum {
+    font-size: clamp(5rem, 16vw, 13rem);
+    font-weight: 900;
+    color: #fff700;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 
+        0 0 20px #ff4500,
+        0 10px 0 #d90429,
+        0 20px 30px rgba(0, 0, 0, 0.8);
+    transform: scale(0) rotate(-12deg);
+    z-index: 1000;
+}
+
+.explosion-overlay.activa .texto-kabum {
+    animation: boomTexto 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes boomTexto {
+    0% {
+        transform: scale(0) rotate(-15deg);
+        opacity: 0;
+    }
+    25% {
+        transform: scale(1.25) rotate(6deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05) rotate(-4deg);
+        opacity: 1;
+    }
+    80% {
+        transform: scale(1.1) rotate(2deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+/* Distribución horizontal */
+.contenedor-principal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    position: relative;
+    padding: 20px;
+}
+
+.seccion-lampara {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.5s ease;
+}
+
+/* --- DISEÑO DE LA LÁMPARA --- */
+.lampara {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+.pantalla, .cuello, .base, .cinta-contenedor {
+    transition: transform 0.7s ease-out, opacity 0.7s ease-out, background-color 0.7s ease, box-shadow 0.7s ease;
+}
+
+.pantalla {
+    width: 170px;
+    height: 115px;
+    background-color: #4a4e69;
+    border-radius: 85px 85px 15px 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+/* Piezas de la lámpara volando al explotar */
+.lampara.explotada .pantalla {
+    transform: translate(-180px, -260px) rotate(-145deg) scale(0.8);
+    background-color: #2b2d42;
+    opacity: 0;
+}
+
+.lampara.explotada .cuello {
+    transform: translate(190px, -180px) rotate(210deg);
+    opacity: 0;
+}
+
+.lampara.explotada .base {
+    transform: translate(-120px, 220px) rotate(95deg);
+    opacity: 0;
+}
+
+.lampara.explotada .cinta-contenedor {
+    transform: translate(240px, 140px) rotate(-300deg);
+    opacity: 0;
+}
+
+/* Carita feliz */
+.cara {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.ojos {
+    display: flex;
+    gap: 28px;
+}
+
+.ojo {
+    width: 12px;
+    height: 12px;
+    background-color: #1e1e24;
+    border-radius: 50%;
+}
+
+.boca {
+    width: 24px;
+    height: 12px;
+    border-bottom: 4px solid #1e1e24;
+    border-radius: 0 0 20px 20px;
+}
+
+.cuello {
+    width: 16px;
+    height: 65px;
+    background-color: #36394c;
+    z-index: 2;
+}
+
+.base {
+    width: 95px;
+    height: 18px;
+    background-color: #4a4e69;
+    border-radius: 10px 10px 2px 2px;
+    z-index: 2;
+}
+
+/* --- CINTA COLGANTE --- */
+.cinta-contenedor {
+    position: absolute;
+    top: 110px;
+    right: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 4;
+}
+
+.cinta-contenedor:hover {
+    transform: translateY(4px);
+}
+
+.cinta-contenedor.jalando {
+    transform: translateY(22px);
+}
+
+.cordon {
+    width: 3px;
+    height: 55px;
+    background-color: #e0fbfc;
+}
+
+.borla {
+    width: 14px;
+    height: 18px;
+    background-color: #ff9f1c;
+    border-radius: 6px;
+}
+
+/* --- ILUMINACIÓN Y TRANSICIÓN --- */
+.luz {
+    position: absolute;
+    top: 105px;
+    width: 340px;
+    height: 280px;
+    background: radial-gradient(circle at top, rgba(255, 224, 102, 0.55) 0%, rgba(255, 224, 102, 0) 75%);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 1;
+}
+
+.lampara.encendida .pantalla {
+    background-color: #ffe066;
+    box-shadow: 0 0 45px rgba(255, 224, 102, 0.8);
+}
+
+.lampara.encendida .luz {
+    opacity: 1;
+}
+
+/* --- MENSAJE DE ESTADO --- */
+.mensaje-estado {
+    font-size: 1rem;
+    color: #b8c1ec;
+    text-align: center;
+    max-width: 240px;
+    min-height: 44px;
+    z-index: 5;
+    transition: color 0.4s ease;
+}
+
+.mensaje-estado.exito {
+    color: #80ed99;
+    font-weight: bold;
+}
+
+/* --- VENTANA DE LOGIN AL LADO DE LA LÁMPARA --- */
+.login-ventana {
+    background-color: rgba(35, 38, 54, 0.95);
+    padding: 25px 30px;
+    border-radius: 14px;
+    width: 310px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid #36394c;
+    z-index: 5;
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, width 0.5s ease, padding 0.5s ease;
+}
+
+.login-ventana.oculto {
+    opacity: 0;
+    transform: translateX(-25px);
+    pointer-events: none;
+    width: 0;
+    padding: 25px 0;
+    border: none;
+    overflow: hidden;
+}
+
+.login-ventana h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #ffe066;
+    white-space: nowrap;
+}
+
+.campo {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    color: #b8c1ec;
+}
+
+.campo input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #4a4e69;
+    background-color: #161822;
+    color: #ffffff;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: #ffe066;
+}
+
+#login-form button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffe066;
+    color: #161822;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#login-form button:hover {
+    background-color: #ffd13b;
+}
+
+.mensaje-error {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+@media (max-width: 680px) {
+    .contenedor-principal {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .login-ventana.oculto {
+        width: 310px;
+        height: 0;
+        padding: 0 30px;
+        transform: translateY(-15px);
+    }
+}

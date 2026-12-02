@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Lamp Login</title>
+    <link rel="stylesheet" href="color.css">
+</head>
+<body>
+    <!-- Botón de Reinicio -->
+    <button type="button" class="btn-reiniciar" id="btn-reiniciar" title="Reiniciar lámpara">↻ Reiniciar</button>
+
+    <!-- Explosión gigante -->
+    <div class="explosion-overlay" id="explosion-overlay">
+        <div class="onda-expansiva"></div>
+        <h1 class="texto-kabum">¡KABUM!</h1>
+    </div>
+
+    <div class="contenedor-principal" id="contenedor-principal">
+        
+        <!-- Columna Izquierda: Lámpara y mensajes -->
+        <div class="seccion-lampara">
+            <div class="lampara" id="lampara">
+                <!-- Cono de luz -->
+                <div class="luz" id="luz"></div>
+
+                <!-- Pantalla / Cabeza de la lámpara -->
+                <div class="pantalla">
+                    <div class="cara">
+                        <div class="ojos">
+                            <span class="ojo"></span>
+                            <span class="ojo"></span>
+                        </div>
+                        <div class="boca"></div>
+                    </div>
+                </div>
+
+                <!-- Cuello y Base -->
+                <div class="cuello"></div>
+                <div class="base"></div>
+
+                <!-- Cinta colgante interactiva -->
+                <div class="cinta-contenedor" id="cinta" title="Jalar la cinta">
+                    <div class="cordon"></div>
+                    <div class="borla"></div>
+                </div>
+            </div>
+
+            <!-- Mensajes de estado e instrucciones -->
+            <p class="mensaje-estado" id="mensaje-estado">Jala la cinta de la lámpara para comenzar</p>
+        </div>
+
+        <!-- Columna Derecha: Ventana de Inicio de Sesión -->
+        <div class="login-ventana oculto" id="login-ventana">
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="campo">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" placeholder="Ej. admin" required>
+                </div>
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Ej. 1234" required>
+                </div>
+                <button type="submit">Ingresar</button>
+                <p class="mensaje-error" id="mensaje-error"></p>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="accion.js"></script>
+</body>
+</html>
